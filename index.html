@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>🫧 서인의 다이빙 로그북</title>
+<title>🫧 나의 다이빙 로그북</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="googlebot" content="noindex, nofollow" />
+<meta name="description" content="다이빙 로그북 · 기록·사진·테마·생물도감·짐싸기 체크리스트" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
@@ -268,7 +271,7 @@
 <div class="wrap">
   <section class="hero">
     <div class="hero-top">
-      <h1 id="heroTitle">🫧 서인의 다이빙 로그북</h1>
+      <h1>🫧 나의 다이빙 로그북</h1>
       <div class="hero-cert">PADI · MY LOG</div>
     </div>
     <div class="stats" id="stats"></div>
@@ -343,10 +346,9 @@
   <!-- 4. 설정 & 장비 탭 -->
   <section class="section" id="sec-gear">
     <div class="panel-card" style="margin-bottom:10px">
-      <h2 class="panel-title">🔗 공유 · 로그북 모드</h2>
-      <div id="modeStatus" style="font-size:12.5px;color:var(--muted);margin-bottom:9px;line-height:1.5"></div>
-      <button class="btn primary" id="copyShareBtn" type="button" style="width:100%">🔗 친구에게 빈 로그북 링크 복사</button>
-      <button class="btn" id="toggleModeBtn" type="button" style="width:100%;margin-top:8px">모드 바꾸기</button>
+      <h2 class="panel-title">🔗 로그북 링크</h2>
+      <p style="margin:0 0 9px;font-size:12.5px;color:var(--muted);line-height:1.55">친구에게는 아래 주소를 보내 주세요. 기록·사진은 <b>각자 자기 브라우저</b>에만 저장돼서 서로 모이지 않아요.</p>
+      <button class="btn primary" id="copyLinkBtn" type="button" style="width:100%">🔗 로그북 링크 복사</button>
       <div id="shareStatus" style="font-size:11.5px;color:var(--accent-deep);font-weight:700;min-height:16px;margin-top:8px"></div>
     </div>
     <div class="panel-card" style="margin-bottom:10px">
@@ -391,7 +393,7 @@
   <div class="modal">
     <h2 id="modalTitle">새 다이브 기록 🫧</h2>
     <div class="form-grid">
-      <div><label>DIVE #</label><input id="fNum" placeholder="예: 31" /></div>
+      <div><label>DIVE #</label><input id="fNum" placeholder="예: 1" /></div>
       <div><label>날짜</label><input id="fDate" type="date" /></div>
       <div><label>지역</label><input id="fRegion" placeholder="예: 보홀 팡라오" /></div>
       <div><label>포인트</label><input id="fPoint" placeholder="예: 발리카삭" /></div>
@@ -420,36 +422,6 @@
 </div>
 
 <script>
-const BASE_LOGS = [
-  {id:"30",date:"2025-02-27",region:"(미기록)",point:"",center:"",buddy:"",time:"14:49-15:19",dur:"29분41초",depth:"22.1 / 14",temp:"26.1℃",suit:"",gear:"",current:"",star:"★★★★",memo:"",link:"https://blog.naver.com/seo_2nn/224377467423"},
-  {id:"29",date:"2025-02-27",region:"(미기록)",point:"",center:"",buddy:"",time:"11:32-12:01",dur:"29분25초",depth:"22 / 13.5",temp:"26℃",suit:"",gear:"",current:"",star:"★★★★",memo:"",link:"https://blog.naver.com/seo_2nn/224377462474"},
-  {id:"28",date:"2025-02-27",region:"(미기록)",point:"",center:"",buddy:"",time:"10:11-10:36",dur:"25분29초",depth:"29.5 / 15.8",temp:"",suit:"",gear:"",current:"",star:"★★★★★",memo:"",link:"https://blog.naver.com/seo_2nn/224377235638"},
-  {id:"27",date:"2025-02-26",region:"(미기록)",point:"",center:"",buddy:"",time:"15:43-16:10",dur:"27분44초",depth:"23.3 / 13.5",temp:"26.1℃",suit:"",gear:"",current:"",star:"★★★★",memo:"",link:"https://blog.naver.com/seo_2nn/224376749731"},
-  {id:"26",date:"2025-02-26",region:"(미기록)",point:"",center:"",buddy:"",time:"12:36-13:12",dur:"36분07초",depth:"13.3 / 9.6",temp:"26℃",suit:"",gear:"",current:"",star:"★★★★",memo:"",link:"https://blog.naver.com/seo_2nn/224376747132"},
-  {id:"25",date:"2025-02-26",region:"(미기록)",point:"",center:"",buddy:"",time:"11:08-11:46",dur:"38분29초",depth:"13.4 / 7.3",temp:"",suit:"",gear:"",current:"",star:"★★★★",memo:"",link:"https://blog.naver.com/seo_2nn/224376744766"},
-  {id:"24",date:"2025-02-26",region:"(미기록)",point:"",center:"",buddy:"",time:"11:08-11:46",dur:"38분29초",depth:"13.4 / 7.3",temp:"26℃",suit:"",gear:"",current:"",star:"★★★★",memo:"",link:"https://blog.naver.com/seo_2nn/224376740377"},
-  {id:"23",date:"2024-10-13",region:"강원 고성",point:"",center:"",buddy:"",time:"",dur:"",depth:"",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376718584"},
-  {id:"22",date:"2024-10-12",region:"강원 고성",point:"금강산 2",center:"LF 문암",buddy:"조성연 / 변기덕",time:"",dur:"",depth:"",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376707453"},
-  {id:"21",date:"2024-10-12",region:"강원 고성",point:"금강산 1",center:"",buddy:"조성연 / 변기덕",time:"",dur:"",depth:"",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376703493"},
-  {id:"20",date:"2024-10-12",region:"강원 고성",point:"LF 문암 다이빙 포인트",center:"LF 문암",buddy:"",time:"",dur:"",depth:"",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376655091"},
-  {id:"19",date:"2024-10-12",region:"강원 고성",point:"문암",center:"LF 문암",buddy:"",time:"",dur:"",depth:"",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376602184"},
-  {id:"18(2)",date:"2024-06-27",region:"보홀 팡라오",point:"빙악",center:"AMIGODIVE",buddy:"",time:"13:52-14:22",dur:"29분04초",depth:"13.5 / 21.9",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376578431"},
-  {id:"18",date:"2024-06-27",region:"보홀 팡라오",point:"아미고 house",center:"",buddy:"",time:"11:53-12:29",dur:"35분14초",depth:"22.2 / 11.2",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376576287"},
-  {id:"17",date:"2024-06-27",region:"보홀",point:"",center:"",buddy:"",time:"10:44-11:15",dur:"30분",depth:"",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376574579"},
-  {id:"15",date:"2024-06-26",region:"보홀 팡라오",point:"",center:"AMIGODIVE",buddy:"백가연 / 유환영",time:"12:09-12:39",dur:"29분04초",depth:"21.1 / 10.3",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376570905"},
-  {id:"14",date:"2024-06-26",region:"보홀 팡라오",point:"",center:"AMIGODIVE",buddy:"백가연 / 유환영",time:"11:07-11:33",dur:"25분19초",depth:"",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376566932"},
-  {id:"13",date:"2024-06-26",region:"보홀 팡라오",point:"",center:"AMIGODIVE",buddy:"백가연 / 유환영",time:"10:06-10:31",dur:"24분44초",depth:"24.4 / 13.9",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376562524"},
-  {id:"12",date:"2024-06-25",region:"보홀",point:"",center:"에덴다이브",buddy:"",time:"",dur:"",depth:"",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376562034"},
-  {id:"11",date:"2024-06-25",region:"보홀",point:"",center:"",buddy:"",time:"",dur:"",depth:"",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376561390"},
-  {id:"10",date:"2024-06-25",region:"보홀",point:"",center:"에덴다이브",buddy:"백가연",time:"",dur:"",depth:"",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376554424"},
-  {id:"9",date:"2024-06-24",region:"보홀 팡라오",point:"발리카삭(다이버스헤븐)",center:"AMIGODIVE",buddy:"백가연 / 표정오",time:"",dur:"",depth:"",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376551063"},
-  {id:"8",date:"2024-06-24",region:"보홀 팡라오",point:"발리카삭(블랙포레스트)",center:"AMIGODIVE",buddy:"백가연",time:"",dur:"",depth:"",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376548012"},
-  {id:"7",date:"2024-06-24",region:"보홀 팡라오",point:"",center:"AMIGODIVE",buddy:"백가연 / 표정오, 포 보이",time:"",dur:"",depth:"",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376543117"},
-  {id:"6",date:"2023-04-20",region:"세부",point:"Olango",center:"",buddy:"백가연 / Lindaman",time:"",dur:"44분",depth:"15.9 / 7.8",temp:"27℃",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376531218"},
-  {id:"5",date:"2023-04-20",region:"세부",point:"Olango",center:"New Grand Bleu Dive",buddy:"백가연 / Lindaman",time:"",dur:"44분",depth:"15.2 / 9.1",temp:"27℃",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376484647"},
-  {id:"1-4",date:"2023-04-16~17",region:"세부 막탄",point:"Cebu Mactan house reef",center:"New Grand Bleu Dive Resort",buddy:"강효정 / Lindaman",time:"14:50-15:10",dur:"20분",depth:"",temp:"28℃",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376455834"}
-];
-
 const THEMES = [
   {id:"pink", name:"핑크", color:"#F472B6"},
   {id:"mint", name:"민트", color:"#2DD4BF"},
@@ -459,11 +431,11 @@ const THEMES = [
 ];
 
 const SPOTS = [
-  {id:"balicasag", name:"발리카삭 섬", sub:"보홀 팡라오 · DIVE #8, #9", addr:"Balicasag Island, Panglao, Bohol, Philippines", lat:9.516107, lng:123.683301, zoom:14, url:"https://maps.google.com/?cid=9950845099613513331&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"},
-  {id:"amigodive", name:"AMIGODIVE 아미고다이브", sub:"보홀 팡라오 · DIVE #7, #13~#18(2)", addr:"purok3 Daorong Blvd, Panglao, Bohol, Philippines", lat:9.548758, lng:123.756426, zoom:15, url:"https://maps.google.com/?cid=1463666412448979476&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"},
-  {id:"olango", name:"올랑고 섬", sub:"세부 · DIVE #5, #6", addr:"Olango Island, Philippines", lat:10.262325, lng:124.050220, zoom:13, url:"https://maps.google.com/?cid=13441603374385133235&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"},
-  {id:"mactan", name:"New Grand Bleu", sub:"세부 막탄 · DIVE #1~#4", addr:"Mactan Island, Punta Engaño Rd, Lapu-Lapu, Cebu", lat:10.310243, lng:124.022966, zoom:15, url:"https://maps.google.com/?cid=16911005690177683332&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"},
-  {id:"munam", name:"LF문암 다이브리조트", sub:"강원 고성 · DIVE #19~#23", addr:"강원특별자치도 고성군 죽왕면 괘진길 65", lat:38.296387, lng:128.550248, zoom:15, url:"https://maps.google.com/?cid=14492536862717501432&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"}
+  {id:"balicasag", name:"발리카삭 섬", sub:"보홀 팡라오 · 발리카삭", addr:"Balicasag Island, Panglao, Bohol, Philippines", lat:9.516107, lng:123.683301, zoom:14, url:"https://maps.google.com/?cid=9950845099613513331&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"},
+  {id:"amigodive", name:"AMIGODIVE 아미고다이브", sub:"보홀 팡라오 · 다이브센터", addr:"purok3 Daorong Blvd, Panglao, Bohol, Philippines", lat:9.548758, lng:123.756426, zoom:15, url:"https://maps.google.com/?cid=1463666412448979476&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"},
+  {id:"olango", name:"올랑고 섬", sub:"세부 · 올랑고", addr:"Olango Island, Philippines", lat:10.262325, lng:124.050220, zoom:13, url:"https://maps.google.com/?cid=13441603374385133235&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"},
+  {id:"mactan", name:"New Grand Bleu", sub:"세부 막탄 · 하우스리프", addr:"Mactan Island, Punta Engaño Rd, Lapu-Lapu, Cebu", lat:10.310243, lng:124.022966, zoom:15, url:"https://maps.google.com/?cid=16911005690177683332&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"},
+  {id:"munam", name:"LF문암 다이브리조트", sub:"강원 고성 · 문암", addr:"강원특별자치도 고성군 죽왕면 괘진길 65", lat:38.296387, lng:128.550248, zoom:15, url:"https://maps.google.com/?cid=14492536862717501432&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"}
 ];
 let ACTIVE_SPOT = SPOTS[0].id;
 
@@ -489,17 +461,6 @@ const GEAR_ITEMS = [
   "💊 멀미약 & 방풍 자켓"
 ];
 
-/* ── 모드: 내 로그북(30회) / 친구용 빈 로그북 ───────────── */
-function urlBlankRequested() {
-  try { return new URLSearchParams(location.search).get("new") === "1"; } catch { return false; }
-}
-if (urlBlankRequested()) {
-  try { localStorage.setItem("dive_mode_blank", "1"); } catch {}
-}
-let blankFlag = null;
-try { blankFlag = localStorage.getItem("dive_mode_blank"); } catch {}
-const BLANK_MODE = urlBlankRequested() || blankFlag === "1";
-
 let TAB = sessionStorage.getItem("dive_tab") || "logs";
 let REGION = sessionStorage.getItem("dive_region") || "전체";
 let QUERY = "";
@@ -523,13 +484,7 @@ function getAllLogs() {
     }
   }
   custom.sort((a,b) => (b.date||"").localeCompare(a.date||""));
-  if (BLANK_MODE) return custom;
-  const merged = BASE_LOGS.map(b => {
-    const ov = localStorage.getItem("dive_edit_" + b.id);
-    if (ov) { try { return { ...b, ...JSON.parse(ov), _editKey: "dive_edit_" + b.id }; } catch {} }
-    return { ...b, _editKey: "dive_edit_" + b.id };
-  });
-  return [...custom, ...merged];
+  return custom;
 }
 
 function getPhotos(key) {
@@ -604,7 +559,7 @@ function formatLogForBlog(l, idx) {
 function buildBlogText(mode) {
   const logs = getAllLogs();
   const all = [...logs].sort((a, b) => (a.date || "").localeCompare(b.date || ""));
-  const totalDives = (BLANK_MODE ? 0 : 30) + logs.filter(l => l._key).length;
+  const totalDives = logs.filter(l => l._key).length;
   const maxD = Math.max(0, ...logs.map(l => parseMaxDepth(l.depth)));
   const totalMin = logs.reduce((s, l) => s + parseMinutes(l.dur), 0);
 
@@ -622,7 +577,7 @@ function buildBlogText(mode) {
 
   const counts = [
     ["보홀", logs.filter(l => (l.region || "").includes("보홀")).length],
-    ["세부", logs.filter(l => (l.region || "").includes("세부")).length + (BLANK_MODE ? 0 : 3)],
+    ["세부", logs.filter(l => (l.region || "").includes("세부")).length ],
     ["강원 고성", logs.filter(l => (l.region || "").includes("고성")).length]
   ];
   return [
@@ -677,10 +632,9 @@ async function runBlogCopy(mode) {
 
 function renderAll() {
   const logs = getAllLogs();
-  const totalDives = (BLANK_MODE ? 0 : 30) + logs.filter(l => l._key).length;
+  const totalDives = logs.filter(l => l._key).length;
   const maxD = Math.max(0, ...logs.map(l => parseMaxDepth(l.depth)));
   const totalMin = logs.reduce((s, l) => s + parseMinutes(l.dur), 0);
-  document.getElementById("heroTitle").textContent = BLANK_MODE ? "🫧 나의 다이빙 로그북" : "🫧 서인의 다이빙 로그북";
 
   document.getElementById("stats").innerHTML = `
     <div class="stat-box"><div class="stat-l">총 다이브 🫧</div><div class="stat-v">${totalDives}회</div></div>
@@ -704,8 +658,8 @@ function renderAll() {
   const emptyState = `
     <div class="panel-card" style="text-align:center;padding:26px 16px">
       <div style="font-size:34px">🫧</div>
-      <div style="font-size:14px;font-weight:700;margin-top:6px">${BLANK_MODE ? "아직 기록이 없어요" : "조건에 맞는 기록이 없어요"}</div>
-      <div style="font-size:12px;color:var(--muted);margin-top:4px">${BLANK_MODE ? "위 <b>+ 새 기록 🐚</b> 버튼으로 첫 다이브를 남겨 보세요!" : "검색어나 필터를 바꿔 보세요."}</div>
+      <div style="font-size:14px;font-weight:700;margin-top:6px">${logs.length ? "조건에 맞는 기록이 없어요" : "아직 기록이 없어요"}</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px">${logs.length ? "검색어나 필터를 바꿔 보세요." : "위 <b>+ 새 기록 🐚</b> 버튼으로 첫 다이빙을 기록해 보세요!"}</div>
     </div>`;
 
   document.getElementById("logList").innerHTML = filtered.map((l, idx) => {
@@ -748,7 +702,7 @@ function renderAll() {
 
   const counts = [
     ["보홀", logs.filter(l => (l.region||"").includes("보홀")).length],
-    ["세부", logs.filter(l => (l.region||"").includes("세부")).length + (BLANK_MODE ? 0 : 3)],
+    ["세부", logs.filter(l => (l.region||"").includes("세부")).length ],
     ["강원 고성", logs.filter(l => (l.region||"").includes("고성")).length],
     ["미기록", logs.filter(l => (l.region||"").includes("미기록")).length]
   ];
@@ -762,28 +716,19 @@ function renderAll() {
   `).join("");
 
   const maxDur = Math.max(0, ...logs.map(l => parseMinutes(l.dur)));
-  if (BLANK_MODE) {
-    const deepest = logs.reduce((b, l) => { const d = parseMaxDepth(l.depth); return d > b.v ? { v: d, id: l.id } : b; }, { v: 0, id: "" });
-    const longest = logs.reduce((b, l) => { const m = parseMinutes(l.dur); return m > b.v ? { v: m, t: [l.region, l.point].filter(Boolean).join(" · ") } : b; }, { v: 0, t: "" });
-    const temps = logs.flatMap(l => (String(l.temp || "").match(/\d+(\.\d+)?/g) || []).map(Number));
-    const maxTemp = temps.length ? Math.max(...temps) : 0;
-    const regionCount = {};
-    logs.forEach(l => { const r = (l.region || "").trim(); if (r) regionCount[r] = (regionCount[r] || 0) + 1; });
-    const topRegion = Object.entries(regionCount).sort((a, b) => b[1] - a[1])[0];
-    document.getElementById("bestRecords").innerHTML = `
-      <div class="d-item"><b>최대 수심</b>${deepest.v ? `${deepest.v.toFixed(1)} m${deepest.id ? ` (DIVE #${esc(deepest.id)})` : ""}` : "-"}</div>
-      <div class="d-item"><b>최장 수중시간</b>${longest.v ? `${longest.v}분${longest.t ? ` (${esc(longest.t)})` : ""}` : "-"}</div>
-      <div class="d-item"><b>최고 수온</b>${maxTemp ? `${maxTemp.toFixed(1)}℃` : "-"}</div>
-      <div class="d-item"><b>최다 방문</b>${topRegion ? `${esc(topRegion[0])} ${topRegion[1]}회` : "-"}</div>
-    `;
-  } else {
-    document.getElementById("bestRecords").innerHTML = `
-      <div class="d-item"><b>최대 수심</b>${maxD.toFixed(1)} m (DIVE #28)</div>
-      <div class="d-item"><b>최장 수중시간</b>${maxDur}분 (세부 올랑고)</div>
-      <div class="d-item"><b>최고 수온</b>28.0℃ (세부 막탄)</div>
-      <div class="d-item"><b>최다 방문</b>보홀 팡라오</div>
-    `;
-  }
+  const deepest = logs.reduce((b, l) => { const d = parseMaxDepth(l.depth); return d > b.v ? { v: d, id: l.id } : b; }, { v: 0, id: "" });
+  const longest = logs.reduce((b, l) => { const m = parseMinutes(l.dur); return m > b.v ? { v: m, t: [l.region, l.point].filter(Boolean).join(" · ") } : b; }, { v: 0, t: "" });
+  const temps = logs.flatMap(l => (String(l.temp || "").match(/\d+(\.\d+)?/g) || []).map(Number));
+  const maxTemp = temps.length ? Math.max(...temps) : 0;
+  const regionCount = {};
+  logs.forEach(l => { const r = (l.region || "").trim(); if (r) regionCount[r] = (regionCount[r] || 0) + 1; });
+  const topRegion = Object.entries(regionCount).sort((a, b) => b[1] - a[1])[0];
+  document.getElementById("bestRecords").innerHTML = `
+    <div class="d-item"><b>최대 수심</b>${deepest.v ? `${deepest.v.toFixed(1)} m${deepest.id ? ` (DIVE #${esc(deepest.id)})` : ""}` : "-"}</div>
+    <div class="d-item"><b>최장 수중시간</b>${longest.v ? `${longest.v}분${longest.t ? ` (${esc(longest.t)})` : ""}` : "-"}</div>
+    <div class="d-item"><b>최고 수온</b>${maxTemp ? `${maxTemp.toFixed(1)}℃` : "-"}</div>
+    <div class="d-item"><b>최다 방문</b>${topRegion ? `${esc(topRegion[0])} ${topRegion[1]}회` : "-"}</div>
+  `;
 
   let customBios = [];
   try { customBios = JSON.parse(localStorage.getItem("dive_bio_custom") || "[]"); } catch {}
@@ -1039,7 +984,7 @@ function openModal(item, key) {
   EDIT_KEY = key || ("dive_new_" + Date.now());
   CURRENT_PHOTOS = getPhotos(EDIT_KEY).slice();
   document.getElementById("modalTitle").textContent = item ? `DIVE #${item.id} 수정` : "새 다이브 기록 🫧";
-  document.getElementById("fNum").value = item ? item.id : String((BLANK_MODE ? 0 : 30) + getAllLogs().filter(l=>l._key).length + 1);
+  document.getElementById("fNum").value = item ? item.id : String(getAllLogs().filter(l=>l._key).length + 1);
   document.getElementById("fDate").value = item ? (item.date || "").slice(0,10) : new Date().toISOString().slice(0,10);
   document.getElementById("fRegion").value = item ? item.region : "";
   document.getElementById("fPoint").value = item ? item.point : "";
@@ -1093,51 +1038,24 @@ document.getElementById("saveBtn").addEventListener("click", () => {
 document.getElementById("copyAllBtn").addEventListener("click", () => runBlogCopy("all"));
 document.getElementById("copyRecentBtn").addEventListener("click", () => runBlogCopy("recent"));
 
-/* ── 공유 · 모드 UI ─────────────────────────────────────── */
-function renderModeUI() {
-  const status = document.getElementById("modeStatus");
-  const toggle = document.getElementById("toggleModeBtn");
-  if (!status || !toggle) return;
-  const customCount = getAllLogs().filter(l => l._key).length;
-  if (BLANK_MODE) {
-    status.innerHTML = `<b>지금 모드 · 빈 로그북</b><br>내 기록(DIVE #1~#30)은 숨겨져 있고, 이 기기에 저장한 기록 ${customCount}건만 보여요.`;
-    toggle.textContent = "내 기록(30회) 다시 불러오기";
-  } else {
-    status.innerHTML = `<b>지금 모드 · 내 로그북</b><br>DIVE #1~#30 + 추가로 남긴 기록 ${customCount}건이 보여요.`;
-    toggle.textContent = "빈 로그북으로 전환 (친구용 미리보기)";
-  }
+/* ── 로그북 링크 복사 ───────────────────────────────────── */
+function shareUrl() {
+  return location.origin + location.pathname;
 }
 
-function shareBlankUrl() {
-  return location.origin + location.pathname + "?new=1";
-}
-
-document.getElementById("copyShareBtn").addEventListener("click", async () => {
-  const url = shareBlankUrl();
+document.getElementById("copyLinkBtn").addEventListener("click", async () => {
+  const url = shareUrl();
   const st = document.getElementById("shareStatus");
   const ok = await copyToClipboard(url);
   st.textContent = ok
-    ? `친구에게 보낼 빈 로그북 링크를 복사했어요! ${url}`
+    ? `링크를 복사했어요! ${url}`
     : `자동 복사가 막혔어요. 이 주소를 보내 주세요 → ${url}`;
   if (ok) setTimeout(() => { const s = document.getElementById("shareStatus"); if (s) s.textContent = ""; }, 8000);
-});
-
-document.getElementById("toggleModeBtn").addEventListener("click", () => {
-  if (BLANK_MODE) {
-    try { localStorage.removeItem("dive_mode_blank"); } catch {}
-    if (urlBlankRequested()) location.replace(location.origin + location.pathname);
-    else location.reload();
-    return;
-  }
-  if (!confirm("빈 로그북으로 바꿀까요?\n서인 님의 DIVE #1~#30 기록은 지워지지 않고 잠시 숨겨지며, 설정에서 언제든 다시 불러올 수 있어요.")) return;
-  try { localStorage.setItem("dive_mode_blank", "1"); } catch {}
-  location.reload();
 });
 
 setTab(TAB);
 renderSpotUI();
 renderAll();
-renderModeUI();
 </script>
 </body>
 </html>
