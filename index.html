@@ -1,0 +1,1143 @@
+<!doctype html>
+<html data-wide lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>🫧 서인의 다이빙 로그북</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+<style>
+  :root {
+    --bg: #FFF5F8;
+    --surface: #FFFFFF;
+    --surface-2: #FFE4EF;
+    --border: #FBCFE8;
+    --text: #3B1226;
+    --muted: #9D637D;
+    --accent: #EC4899;
+    --accent-deep: #DB2777;
+    --grad: linear-gradient(135deg, #FF85B3 0%, #FB7185 55%, #F472B6 100%);
+    --btn-grad: linear-gradient(135deg, #EC4899, #FB7185);
+    --shadow: rgba(236, 72, 153, 0.22);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1A0E16;
+      --surface: #261420;
+      --surface-2: #3A1D30;
+      --border: #522943;
+      --text: #FCE7F3;
+      --muted: #D49AB8;
+      --accent: #F472B6;
+      --accent-deep: #F9A8D4;
+    }
+  }
+  [data-theme="mint"] {
+    --bg: #F0FDF9; --surface: #FFFFFF; --surface-2: #CCFBF1; --border: #99F6E4;
+    --text: #0F2E2A; --muted: #4D8078; --accent: #14B8A6; --accent-deep: #0F766E;
+    --grad: linear-gradient(135deg, #2DD4BF 0%, #0EA5E9 100%);
+    --btn-grad: linear-gradient(135deg, #14B8A6, #06B6D4);
+    --shadow: rgba(20, 184, 166, 0.22);
+  }
+  [data-theme="lilac"] {
+    --bg: #FAF5FF; --surface: #FFFFFF; --surface-2: #F3E8FF; --border: #E9D5FF;
+    --text: #2E1049; --muted: #7E5A9B; --accent: #A855F7; --accent-deep: #7E22CE;
+    --grad: linear-gradient(135deg, #C084FC 0%, #F472B6 100%);
+    --btn-grad: linear-gradient(135deg, #A855F7, #EC4899);
+    --shadow: rgba(168, 85, 247, 0.22);
+  }
+  [data-theme="ocean"] {
+    --bg: #F0F8FF; --surface: #FFFFFF; --surface-2: #E0F2FE; --border: #BAE6FD;
+    --text: #0C2340; --muted: #4E7296; --accent: #0284C7; --accent-deep: #0369A1;
+    --grad: linear-gradient(135deg, #092C4C 0%, #0EA5E9 100%);
+    --btn-grad: linear-gradient(135deg, #0284C7, #0EA5E9);
+    --shadow: rgba(2, 132, 199, 0.22);
+  }
+  [data-theme="peach"] {
+    --bg: #FFF7F2; --surface: #FFFFFF; --surface-2: #FFEDD5; --border: #FED7AA;
+    --text: #431407; --muted: #9A5B3E; --accent: #F97316; --accent-deep: #EA580C;
+    --grad: linear-gradient(135deg, #FB923C 0%, #FB7185 100%);
+    --btn-grad: linear-gradient(135deg, #F97316, #FB7185);
+    --shadow: rgba(249, 115, 22, 0.22);
+  }
+  @media (prefers-color-scheme: dark) {
+    [data-theme="mint"] { --bg:#081C19; --surface:#0E2925; --surface-2:#163D37; --border:#23574F; --text:#CCFBF1; --muted:#7EC8BC; --accent-deep:#5EEAD4; }
+    [data-theme="lilac"] { --bg:#160D24; --surface:#211436; --surface-2:#331F52; --border:#4B2E78; --text:#F3E8FF; --muted:#C09EE6; --accent-deep:#D8B4FE; }
+    [data-theme="ocean"] { --bg:#07131F; --surface:#0D1E2E; --surface-2:#142B40; --border:#1F3B54; --text:#E0F2FE; --muted:#7DB4DE; --accent-deep:#38BDF8; }
+    [data-theme="peach"] { --bg:#1E110B; --surface:#2B1910; --surface-2:#402518; --border:#5E3724; --text:#FFEDD5; --muted:#DBA082; --accent-deep:#FDBA74; }
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .wrap {
+    max-width: 900px; margin: 0 auto;
+    padding: 14px 14px calc(92px + env(safe-area-inset-bottom));
+  }
+  .hero {
+    background: var(--grad);
+    color: #FFFFFF; border-radius: 24px; padding: 16px 16px 14px;
+    margin-bottom: 12px; position: relative; overflow: hidden;
+    box-shadow: 0 10px 24px var(--shadow);
+  }
+  .hero-bubbles {
+    position: absolute; right: -8px; top: -8px; width: 120px; height: 120px; opacity: 0.28; pointer-events: none;
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; position: relative; }
+  .hero h1 {
+    margin: 0; font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 22px; font-weight: 400;
+  }
+  .hero-cert {
+    font-size: 11px; font-weight: 700;
+    background: rgba(255,255,255,0.26); padding: 4px 10px; border-radius: 999px;
+  }
+  .stats {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+    margin-top: 12px; position: relative;
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.22); border: 1.5px solid rgba(255,255,255,0.34);
+    border-radius: 16px; padding: 8px 9px; min-width: 0; text-align: center;
+  }
+  .stat-l { font-size: 10.5px; opacity: 0.94; font-weight: 600; }
+  .stat-v { font-family: "Jua", "JetBrains Mono", sans-serif; font-size: 17px; margin-top: 2px; }
+
+  .search-row { display: flex; gap: 7px; margin-bottom: 9px; }
+  .search-input {
+    flex: 1; padding: 9px 13px; border-radius: 999px; border: 1.5px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 13px; font-family: inherit;
+  }
+  .add-mini {
+    flex: 0 0 auto; padding: 9px 14px; border-radius: 999px; border: none;
+    background: var(--btn-grad); color: #FFF;
+    font-weight: 700; font-size: 12.5px; cursor: pointer;
+    box-shadow: 0 4px 10px var(--shadow);
+  }
+
+  .filters {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 9px;
+    scrollbar-width: none;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto; border: 1.5px solid var(--border); background: var(--surface);
+    color: var(--muted); border-radius: 999px; padding: 6px 13px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .chip.active { background: var(--btn-grad); color: #FFFFFF; border-color: transparent; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .log-list { display: flex; flex-direction: column; gap: 10px; }
+  .dive-card, .panel-card {
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 20px;
+    padding: 13px 15px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+  .dive-card { cursor: pointer; }
+  .dive-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .dive-num {
+    display: inline-block; font-family: "Jua", "JetBrains Mono", sans-serif;
+    font-size: 12px; color: var(--accent-deep);
+    background: var(--surface-2); padding: 3px 9px; border-radius: 999px; margin-right: 6px;
+  }
+  .dive-place { font-size: 14.5px; font-weight: 700; }
+  .dive-date { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); flex-shrink: 0; margin-top: 2px; }
+  .dive-metrics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 11.5px; font-weight: 600; }
+  .pill { background: var(--surface-2); color: var(--accent-deep); padding: 3px 10px; border-radius: 999px; }
+
+  .photo-strip {
+    display: flex; gap: 7px; overflow-x: auto; margin-top: 9px; padding-bottom: 2px;
+  }
+  .photo-strip img {
+    width: 78px; height: 78px; object-fit: cover; border-radius: 12px;
+    border: 1.5px solid var(--border); flex-shrink: 0;
+  }
+
+  .dive-detail {
+    display: none; margin-top: 11px; padding-top: 11px;
+    border-top: 1.5px dashed var(--border); font-size: 12.5px; line-height: 1.55;
+  }
+  .dive-card.open .dive-detail { display: block; }
+  .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 10px; }
+  .d-item b { color: var(--muted); font-weight: 700; display: block; font-size: 10.5px; }
+  .detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+  .mini-btn {
+    font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: 999px;
+    border: 1.5px solid var(--border); background: var(--surface-2); color: var(--accent-deep);
+    text-decoration: none; cursor: pointer;
+  }
+
+  .panel-title { font-family: "Jua", sans-serif; font-size: 17px; color: var(--accent-deep); margin: 0 0 10px; }
+  .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 12px; }
+  .bar-lbl { width: 64px; font-weight: 700; flex-shrink: 0; }
+  .bar-track { flex: 1; height: 14px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--btn-grad); border-radius: 999px; }
+  .bar-val { width: 48px; text-align: right; font-family: "JetBrains Mono", monospace; font-weight: 700; color: var(--accent-deep); }
+
+  .bio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .bio-card {
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px;
+    padding: 12px; text-align: center; cursor: pointer;
+  }
+  .bio-card.found { background: var(--surface-2); border-color: var(--accent); }
+  .bio-emoji { font-size: 28px; display: block; margin-bottom: 4px; filter: grayscale(0.7) opacity(0.55); }
+  .bio-card.found .bio-emoji { filter: none; }
+  .bio-name { font-size: 13px; font-weight: 700; }
+  .bio-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .theme-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+  .theme-dot {
+    border: 2px solid var(--border); border-radius: 14px; padding: 8px 4px;
+    text-align: center; cursor: pointer; background: var(--surface); font-size: 11px; font-weight: 700;
+  }
+  .theme-dot.active { border-color: var(--accent); background: var(--surface-2); color: var(--accent-deep); }
+  .swatch { width: 22px; height: 22px; border-radius: 50%; margin: 0 auto 4px; }
+
+  .chk-item {
+    display: flex; align-items: center; gap: 10px; padding: 10px 4px;
+    border-bottom: 1px dashed var(--border); cursor: pointer; font-size: 13.5px;
+  }
+  .chk-item:last-child { border-bottom: none; }
+  .chk-box {
+    width: 22px; height: 22px; border-radius: 8px; border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    font-size: 13px; font-weight: 700; color: #FFF;
+  }
+  .chk-item.done .chk-box { background: var(--accent); }
+  .chk-item.done span { text-decoration: line-through; color: var(--muted); }
+
+  .modal-bg {
+    display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.48);
+    z-index: 50; align-items: flex-end; justify-content: center;
+  }
+  .modal-bg.show { display: flex; }
+  .modal {
+    width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+    background: var(--surface); border-radius: 26px 26px 0 0;
+    padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+  }
+  .modal h2 { margin: 0 0 12px; font-family: "Jua", sans-serif; font-size: 19px; color: var(--accent-deep); }
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .f-full { grid-column: 1 / -1; }
+  label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+  input, textarea, select {
+    width: 100%; padding: 9px 11px; border-radius: 12px; border: 1.5px solid var(--border);
+    background: var(--bg); color: var(--text); font-family: inherit; font-size: 13px;
+  }
+  .edit-photos { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
+  .edit-ph-wrap { position: relative; }
+  .edit-ph-wrap img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 1.5px solid var(--border); }
+  .del-ph {
+    position: absolute; top: -5px; right: -5px; width: 20px; height: 20px; border-radius: 50%;
+    border: none; background: #E11D48; color: #FFF; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+
+  .modal-btns { display: flex; gap: 8px; margin-top: 13px; }
+  .btn {
+    flex: 1; text-align: center; text-decoration: none;
+    border-radius: 999px; padding: 11px 12px; font-size: 13.5px; font-weight: 700;
+    cursor: pointer; border: 1.5px solid var(--border); background: var(--surface-2); color: var(--accent-deep);
+  }
+  .btn.primary { background: var(--btn-grad); color: #FFFFFF; border-color: transparent; }
+
+  .tab-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    background: var(--surface); border-top: 1.5px solid var(--border);
+    padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+    display: flex; justify-content: center;
+  }
+  .tab-inner { width: 100%; max-width: 900px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; }
+  .tab-btn {
+    border: none; background: transparent; color: var(--muted);
+    padding: 6px 4px; border-radius: 14px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-family: inherit; font-size: 11px; font-weight: 700;
+  }
+  .tab-btn .t-ico { font-size: 18px; line-height: 1.1; }
+  .tab-btn.active { background: var(--surface-2); color: var(--accent-deep); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-top">
+      <h1 id="heroTitle">🫧 서인의 다이빙 로그북</h1>
+      <div class="hero-cert">PADI · MY LOG</div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <!-- 1. 로그북 탭 -->
+  <main class="section active" id="sec-logs">
+    <div class="search-row">
+      <input class="search-input" id="searchInput" placeholder="포인트, 버디, 생물, 센터 검색 🔍" />
+      <button class="add-mini" id="addBtn">+ 새 기록 🐚</button>
+    </div>
+    <nav class="filters" id="filters"></nav>
+    <section class="log-list" id="logList"></section>
+  </main>
+
+  <!-- 2. 포인트 지도 탭 -->
+  <section class="section" id="sec-map">
+    <div class="panel-card">
+      <h2 class="panel-title">📍 다녀온 다이빙 포인트 지도</h2>
+      <nav class="filters" id="spotFilters"></nav>
+      <iframe id="spotMapFrame" src="https://maps.google.com/maps?q=9.516107,123.683301&z=14&hl=ko&output=embed" style="width:100%;height:260px;border:0;border-radius:16px;background:var(--surface-2)" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div id="spotInfo" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- 3. 통계 탭 -->
+  <section class="section" id="sec-stats">
+    <div class="panel-card" style="margin-bottom:10px">
+      <h2 class="panel-title">🌊 지역별 다이빙 기록</h2>
+      <div id="regionChart"></div>
+    </div>
+    <div class="panel-card" style="margin-bottom:10px">
+      <h2 class="panel-title">🏆 나의 최고 기록</h2>
+      <div class="detail-grid" id="bestRecords"></div>
+    </div>
+    <div class="panel-card">
+      <h2 class="panel-title">💌 블로그용 글 복사</h2>
+      <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted)">기록을 블로그에 올릴 수 있는 글로 만들어 클립보드에 복사해 드려요. 네이버 블로그에 붙여넣기만 하면 돼요.</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button class="btn primary" id="copyAllBtn" type="button" style="width:100%">전체 요약 복사 💌</button>
+        <button class="btn" id="copyRecentBtn" type="button" style="width:100%">최근 추가·수정한 로그 복사 ✏️</button>
+        <label style="margin:4px 0 0">복사할 내용 미리보기</label>
+        <textarea id="blogPreview" rows="8" readonly placeholder="아래 버튼을 누르면 여기에 블로그용 글이 나타나요." style="font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.55;resize:vertical"></textarea>
+        <div id="copyStatus" style="font-size:11.5px;color:var(--accent-deep);font-weight:700;min-height:16px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 생물 도감 탭 -->
+  <section class="section" id="sec-bio">
+    <div class="panel-card" style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <h2 class="panel-title" style="margin:0">🐠 내가 만난 바다 친구들</h2>
+        <button class="add-mini" id="addBioBtn" type="button">+ 생물 추가</button>
+      </div>
+      <p style="margin:0 0 10px;font-size:12px;color:var(--muted)">만났던 생물을 탭해서 도장 꾹! 직접 추가도 돼요.</p>
+      <div id="bioForm" style="display:none;margin-bottom:10px;padding:10px;border-radius:14px;background:var(--bg);border:1.5px solid var(--border)">
+        <div class="form-grid">
+          <div><label>이모지</label><input id="bEmoji" value="🐡" placeholder="예: 🐡" /></div>
+          <div><label>생물 이름</label><input id="bName" placeholder="예: 복어 / 곰치" /></div>
+          <div class="f-full"><label>만난 곳 / 한 줄 메모</label><input id="bDesc" placeholder="예: 보홀 발리카삭에서 만남!" /></div>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <button class="btn" id="cancelBioBtn" type="button">취소</button>
+          <button class="btn primary" id="saveBioBtn" type="button">도감에 추가</button>
+        </div>
+      </div>
+      <div class="bio-grid" id="bioGrid"></div>
+    </div>
+  </section>
+
+  <!-- 4. 설정 & 장비 탭 -->
+  <section class="section" id="sec-gear">
+    <div class="panel-card" style="margin-bottom:10px">
+      <h2 class="panel-title">🔗 공유 · 로그북 모드</h2>
+      <div id="modeStatus" style="font-size:12.5px;color:var(--muted);margin-bottom:9px;line-height:1.5"></div>
+      <button class="btn primary" id="copyShareBtn" type="button" style="width:100%">🔗 친구에게 빈 로그북 링크 복사</button>
+      <button class="btn" id="toggleModeBtn" type="button" style="width:100%;margin-top:8px">모드 바꾸기</button>
+      <div id="shareStatus" style="font-size:11.5px;color:var(--accent-deep);font-weight:700;min-height:16px;margin-top:8px"></div>
+    </div>
+    <div class="panel-card" style="margin-bottom:10px">
+      <h2 class="panel-title">🎨 로그북 테마 색 바꾸기</h2>
+      <div class="theme-grid" id="themeGrid"></div>
+    </div>
+    <div class="panel-card" style="margin-bottom:10px">
+      <h2 class="panel-title">🩱 내 기본 다이빙 세팅</h2>
+      <div class="form-grid">
+        <div><label>주력 수트</label><input id="gSuit" placeholder="예: 3mm 풀슈트" /></div>
+        <div><label>적정 웨이트</label><input id="gWeight" placeholder="예: 4kg (담수 2kg)" /></div>
+        <div><label>자격증 등급/번호</label><input id="gCert" placeholder="예: PADI AOW" /></div>
+        <div><label>핀 / 마스크</label><input id="gMask" placeholder="예: 걸 미우 / 만티스" /></div>
+      </div>
+      <button class="btn primary" id="saveProfileBtn" style="margin-top:10px;width:100%">내 세팅 저장</button>
+    </div>
+    <div class="panel-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h2 class="panel-title" style="margin:0">🎒 다이빙 짐 싸기 체크리스트</h2>
+        <button class="mini-btn" id="resetGearBtn" type="button">체크 비우기</button>
+      </div>
+      <div style="display:flex;gap:6px;margin-bottom:8px">
+        <input id="newGearInput" placeholder="챙길 물건 추가 (예: 🧴 선크림)" style="flex:1;border-radius:999px;padding:8px 12px" />
+        <button class="add-mini" id="addGearBtn" type="button">+ 추가</button>
+      </div>
+      <div id="gearList"></div>
+    </div>
+  </section>
+</div>
+
+<nav class="tab-bar">
+  <div class="tab-inner">
+    <button class="tab-btn active" data-tab="logs"><span class="t-ico">📖</span>로그북</button>
+    <button class="tab-btn" data-tab="map"><span class="t-ico">📍</span>지도</button>
+    <button class="tab-btn" data-tab="stats"><span class="t-ico">📊</span>통계</button>
+    <button class="tab-btn" data-tab="bio"><span class="t-ico">🐠</span>도감</button>
+    <button class="tab-btn" data-tab="gear"><span class="t-ico">⚙️</span>설정</button>
+  </div>
+</nav>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h2 id="modalTitle">새 다이브 기록 🫧</h2>
+    <div class="form-grid">
+      <div><label>DIVE #</label><input id="fNum" placeholder="예: 31" /></div>
+      <div><label>날짜</label><input id="fDate" type="date" /></div>
+      <div><label>지역</label><input id="fRegion" placeholder="예: 보홀 팡라오" /></div>
+      <div><label>포인트</label><input id="fPoint" placeholder="예: 발리카삭" /></div>
+      <div><label>다이브센터</label><input id="fCenter" placeholder="예: AMIGODIVE" /></div>
+      <div><label>버디 / 강사</label><input id="fBuddy" placeholder="예: 백가연 / 강사명" /></div>
+      <div><label>입수-출수</label><input id="fTime" placeholder="예: 10:00-10:42" /></div>
+      <div><label>수중시간</label><input id="fDur" placeholder="예: 42분" /></div>
+      <div><label>최대/평균 수심(m)</label><input id="fDepth" placeholder="예: 24.0 / 13.5" /></div>
+      <div><label>수온 / 시야</label><input id="fTemp" placeholder="예: 27℃ / 15m" /></div>
+      <div><label>수트</label><input id="fSuit" placeholder="예: 3mm 웻슈트" /></div>
+      <div><label>웨이트 / 탱크 · 기체</label><input id="fGear" placeholder="예: 4kg · Air / Nitrox" /></div>
+      <div><label>조류 / 파도</label><input id="fCurrent" placeholder="예: 약함 / 잔잔함" /></div>
+      <div><label>별점</label><select id="fStar"><option value="★★★★★">★★★★★ 최고!</option><option value="★★★★">★★★★ 좋음</option><option value="★★★">★★★ 보통</option><option value="★★">★★ 아쉬움</option><option value="★">★ 힘듦</option></select></div>
+      <div class="f-full">
+        <label>수중 사진 추가 (여러 장 가능 📸)</label>
+        <input id="fPhoto" type="file" accept="image/*" multiple />
+        <div class="edit-photos" id="editPhotos"></div>
+      </div>
+      <div class="f-full"><label>오늘 본 생물 · 메모</label><textarea id="fMemo" rows="2" placeholder="거북이, 잭피쉬, 물고기 떼 등"></textarea></div>
+    </div>
+    <div class="modal-btns">
+      <button class="btn" id="cancelBtn">취소</button>
+      <button class="btn primary" id="saveBtn">저장하기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const BASE_LOGS = [
+  {id:"30",date:"2025-02-27",region:"(미기록)",point:"",center:"",buddy:"",time:"14:49-15:19",dur:"29분41초",depth:"22.1 / 14",temp:"26.1℃",suit:"",gear:"",current:"",star:"★★★★",memo:"",link:"https://blog.naver.com/seo_2nn/224377467423"},
+  {id:"29",date:"2025-02-27",region:"(미기록)",point:"",center:"",buddy:"",time:"11:32-12:01",dur:"29분25초",depth:"22 / 13.5",temp:"26℃",suit:"",gear:"",current:"",star:"★★★★",memo:"",link:"https://blog.naver.com/seo_2nn/224377462474"},
+  {id:"28",date:"2025-02-27",region:"(미기록)",point:"",center:"",buddy:"",time:"10:11-10:36",dur:"25분29초",depth:"29.5 / 15.8",temp:"",suit:"",gear:"",current:"",star:"★★★★★",memo:"",link:"https://blog.naver.com/seo_2nn/224377235638"},
+  {id:"27",date:"2025-02-26",region:"(미기록)",point:"",center:"",buddy:"",time:"15:43-16:10",dur:"27분44초",depth:"23.3 / 13.5",temp:"26.1℃",suit:"",gear:"",current:"",star:"★★★★",memo:"",link:"https://blog.naver.com/seo_2nn/224376749731"},
+  {id:"26",date:"2025-02-26",region:"(미기록)",point:"",center:"",buddy:"",time:"12:36-13:12",dur:"36분07초",depth:"13.3 / 9.6",temp:"26℃",suit:"",gear:"",current:"",star:"★★★★",memo:"",link:"https://blog.naver.com/seo_2nn/224376747132"},
+  {id:"25",date:"2025-02-26",region:"(미기록)",point:"",center:"",buddy:"",time:"11:08-11:46",dur:"38분29초",depth:"13.4 / 7.3",temp:"",suit:"",gear:"",current:"",star:"★★★★",memo:"",link:"https://blog.naver.com/seo_2nn/224376744766"},
+  {id:"24",date:"2025-02-26",region:"(미기록)",point:"",center:"",buddy:"",time:"11:08-11:46",dur:"38분29초",depth:"13.4 / 7.3",temp:"26℃",suit:"",gear:"",current:"",star:"★★★★",memo:"",link:"https://blog.naver.com/seo_2nn/224376740377"},
+  {id:"23",date:"2024-10-13",region:"강원 고성",point:"",center:"",buddy:"",time:"",dur:"",depth:"",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376718584"},
+  {id:"22",date:"2024-10-12",region:"강원 고성",point:"금강산 2",center:"LF 문암",buddy:"조성연 / 변기덕",time:"",dur:"",depth:"",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376707453"},
+  {id:"21",date:"2024-10-12",region:"강원 고성",point:"금강산 1",center:"",buddy:"조성연 / 변기덕",time:"",dur:"",depth:"",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376703493"},
+  {id:"20",date:"2024-10-12",region:"강원 고성",point:"LF 문암 다이빙 포인트",center:"LF 문암",buddy:"",time:"",dur:"",depth:"",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376655091"},
+  {id:"19",date:"2024-10-12",region:"강원 고성",point:"문암",center:"LF 문암",buddy:"",time:"",dur:"",depth:"",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376602184"},
+  {id:"18(2)",date:"2024-06-27",region:"보홀 팡라오",point:"빙악",center:"AMIGODIVE",buddy:"",time:"13:52-14:22",dur:"29분04초",depth:"13.5 / 21.9",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376578431"},
+  {id:"18",date:"2024-06-27",region:"보홀 팡라오",point:"아미고 house",center:"",buddy:"",time:"11:53-12:29",dur:"35분14초",depth:"22.2 / 11.2",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376576287"},
+  {id:"17",date:"2024-06-27",region:"보홀",point:"",center:"",buddy:"",time:"10:44-11:15",dur:"30분",depth:"",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376574579"},
+  {id:"15",date:"2024-06-26",region:"보홀 팡라오",point:"",center:"AMIGODIVE",buddy:"백가연 / 유환영",time:"12:09-12:39",dur:"29분04초",depth:"21.1 / 10.3",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376570905"},
+  {id:"14",date:"2024-06-26",region:"보홀 팡라오",point:"",center:"AMIGODIVE",buddy:"백가연 / 유환영",time:"11:07-11:33",dur:"25분19초",depth:"",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376566932"},
+  {id:"13",date:"2024-06-26",region:"보홀 팡라오",point:"",center:"AMIGODIVE",buddy:"백가연 / 유환영",time:"10:06-10:31",dur:"24분44초",depth:"24.4 / 13.9",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376562524"},
+  {id:"12",date:"2024-06-25",region:"보홀",point:"",center:"에덴다이브",buddy:"",time:"",dur:"",depth:"",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376562034"},
+  {id:"11",date:"2024-06-25",region:"보홀",point:"",center:"",buddy:"",time:"",dur:"",depth:"",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376561390"},
+  {id:"10",date:"2024-06-25",region:"보홀",point:"",center:"에덴다이브",buddy:"백가연",time:"",dur:"",depth:"",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376554424"},
+  {id:"9",date:"2024-06-24",region:"보홀 팡라오",point:"발리카삭(다이버스헤븐)",center:"AMIGODIVE",buddy:"백가연 / 표정오",time:"",dur:"",depth:"",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376551063"},
+  {id:"8",date:"2024-06-24",region:"보홀 팡라오",point:"발리카삭(블랙포레스트)",center:"AMIGODIVE",buddy:"백가연",time:"",dur:"",depth:"",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376548012"},
+  {id:"7",date:"2024-06-24",region:"보홀 팡라오",point:"",center:"AMIGODIVE",buddy:"백가연 / 표정오, 포 보이",time:"",dur:"",depth:"",temp:"",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376543117"},
+  {id:"6",date:"2023-04-20",region:"세부",point:"Olango",center:"",buddy:"백가연 / Lindaman",time:"",dur:"44분",depth:"15.9 / 7.8",temp:"27℃",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376531218"},
+  {id:"5",date:"2023-04-20",region:"세부",point:"Olango",center:"New Grand Bleu Dive",buddy:"백가연 / Lindaman",time:"",dur:"44분",depth:"15.2 / 9.1",temp:"27℃",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376484647"},
+  {id:"1-4",date:"2023-04-16~17",region:"세부 막탄",point:"Cebu Mactan house reef",center:"New Grand Bleu Dive Resort",buddy:"강효정 / Lindaman",time:"14:50-15:10",dur:"20분",depth:"",temp:"28℃",suit:"",gear:"",current:"",star:"",memo:"",link:"https://blog.naver.com/seo_2nn/224376455834"}
+];
+
+const THEMES = [
+  {id:"pink", name:"핑크", color:"#F472B6"},
+  {id:"mint", name:"민트", color:"#2DD4BF"},
+  {id:"lilac", name:"라일락", color:"#C084FC"},
+  {id:"ocean", name:"딥블루", color:"#0EA5E9"},
+  {id:"peach", name:"피치", color:"#FB923C"}
+];
+
+const SPOTS = [
+  {id:"balicasag", name:"발리카삭 섬", sub:"보홀 팡라오 · DIVE #8, #9", addr:"Balicasag Island, Panglao, Bohol, Philippines", lat:9.516107, lng:123.683301, zoom:14, url:"https://maps.google.com/?cid=9950845099613513331&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"},
+  {id:"amigodive", name:"AMIGODIVE 아미고다이브", sub:"보홀 팡라오 · DIVE #7, #13~#18(2)", addr:"purok3 Daorong Blvd, Panglao, Bohol, Philippines", lat:9.548758, lng:123.756426, zoom:15, url:"https://maps.google.com/?cid=1463666412448979476&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"},
+  {id:"olango", name:"올랑고 섬", sub:"세부 · DIVE #5, #6", addr:"Olango Island, Philippines", lat:10.262325, lng:124.050220, zoom:13, url:"https://maps.google.com/?cid=13441603374385133235&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"},
+  {id:"mactan", name:"New Grand Bleu", sub:"세부 막탄 · DIVE #1~#4", addr:"Mactan Island, Punta Engaño Rd, Lapu-Lapu, Cebu", lat:10.310243, lng:124.022966, zoom:15, url:"https://maps.google.com/?cid=16911005690177683332&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"},
+  {id:"munam", name:"LF문암 다이브리조트", sub:"강원 고성 · DIVE #19~#23", addr:"강원특별자치도 고성군 죽왕면 괘진길 65", lat:38.296387, lng:128.550248, zoom:15, url:"https://maps.google.com/?cid=14492536862717501432&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"}
+];
+let ACTIVE_SPOT = SPOTS[0].id;
+
+const CREATURES = [
+  {id:"turtle", emoji:"🐢", name:"바다거북", desc:"발리카삭 단골 친구"},
+  {id:"jack", emoji:"🐟", name:"잭피쉬 떼", desc:"은빛 토네이도"},
+  {id:"nemo", emoji:"🐠", name:"흰동가리(니모)", desc:"말미잘 속 귀요미"},
+  {id:"manta", emoji:"🛸", name:"만타가오리", desc:"바다의 양탄자"},
+  {id:"thresher", emoji:"🦈", name:"환도상어", desc:"말라파스쿠아 꿈의 상어"},
+  {id:"nudi", emoji:"🐌", name:"누디브랜치", desc:"알록달록 갯민숭달팽이"},
+  {id:"seahorse", emoji:"🐴", name:"피그미 해마", desc:"산호 속 숨은 보석"},
+  {id:"octopus", emoji:"🐙", name:"문어 / 갑오징어", desc:"변신술의 달인"}
+];
+
+const GEAR_ITEMS = [
+  "🪪 다이빙 자격증 (PADI 앱/카드)",
+  "⌚ 다이브 컴퓨터 (배터리 확인)",
+  "🤿 마스크 & 스노클 (김서림 방지제)",
+  "🩱 웻슈트 & 후드조끼",
+  "🩴 핀 & 다이빙 부츠",
+  "🎈 SMB & 핑거릴",
+  "📷 수중카메라 / 고프로 & 방수팩",
+  "💊 멀미약 & 방풍 자켓"
+];
+
+/* ── 모드: 내 로그북(30회) / 친구용 빈 로그북 ───────────── */
+function urlBlankRequested() {
+  try { return new URLSearchParams(location.search).get("new") === "1"; } catch { return false; }
+}
+if (urlBlankRequested()) {
+  try { localStorage.setItem("dive_mode_blank", "1"); } catch {}
+}
+let blankFlag = null;
+try { blankFlag = localStorage.getItem("dive_mode_blank"); } catch {}
+const BLANK_MODE = urlBlankRequested() || blankFlag === "1";
+
+let TAB = sessionStorage.getItem("dive_tab") || "logs";
+let REGION = sessionStorage.getItem("dive_region") || "전체";
+let QUERY = "";
+let EDIT_KEY = null;
+let CURRENT_PHOTOS = [];
+
+function applyTheme(t) {
+  if (t === "pink") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", t);
+}
+applyTheme(localStorage.getItem("dive_theme") || "pink");
+
+function esc(s){ return String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+
+function getAllLogs() {
+  const custom = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith("dive_new_")) {
+      try { custom.push({ ...JSON.parse(localStorage.getItem(k)), _key: k }); } catch {}
+    }
+  }
+  custom.sort((a,b) => (b.date||"").localeCompare(a.date||""));
+  if (BLANK_MODE) return custom;
+  const merged = BASE_LOGS.map(b => {
+    const ov = localStorage.getItem("dive_edit_" + b.id);
+    if (ov) { try { return { ...b, ...JSON.parse(ov), _editKey: "dive_edit_" + b.id }; } catch {} }
+    return { ...b, _editKey: "dive_edit_" + b.id };
+  });
+  return [...custom, ...merged];
+}
+
+function getPhotos(key) {
+  try { return JSON.parse(localStorage.getItem("dive_ph_" + key) || "[]"); } catch { return []; }
+}
+
+function parseMinutes(dur) {
+  const m = String(dur||"").match(/(\d+)\s*분/);
+  return m ? parseInt(m[1], 10) : 0;
+}
+function parseMaxDepth(depth) {
+  const nums = String(depth||"").match(/\d+(\.\d+)?/g);
+  return nums ? Math.max(...nums.map(Number)) : 0;
+}
+
+function getGearList() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("dive_gear_items") || "null");
+    if (Array.isArray(saved)) return saved;
+  } catch {}
+  return GEAR_ITEMS.map((text, idx) => ({ id: "g_" + idx, text }));
+}
+
+function saveGearList(list) {
+  localStorage.setItem("dive_gear_items", JSON.stringify(list));
+}
+
+/* ── 블로그용 글 복사 (웹버전) ───────────────────────────── */
+const CHANGED_KEY = "dive_changed_list";
+
+function markChanged(key) {
+  if (!key) return;
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem(CHANGED_KEY) || "[]"); } catch {}
+  if (!Array.isArray(list)) list = [];
+  list = list.filter(x => x && x.key !== key);
+  list.unshift({ key, ts: Date.now() });
+  try { localStorage.setItem(CHANGED_KEY, JSON.stringify(list.slice(0, 30))); } catch {}
+}
+
+function getChangedList() {
+  try {
+    const list = JSON.parse(localStorage.getItem(CHANGED_KEY) || "[]");
+    return Array.isArray(list) ? list : [];
+  } catch { return []; }
+}
+
+function formatLogForBlog(l, idx) {
+  const no = l.id ? "#" + l.id : "-";
+  const title = [l.region, l.point].filter(Boolean).join(" · ") || "포인트 미기록";
+  const out = [];
+  out.push(`DIVE ${no} · ${title}${l.date ? ` (${l.date})` : ""}`);
+  const r1 = [];
+  if (l.time) r1.push(`입수-출수 ${l.time}`);
+  if (l.dur) r1.push(`수중시간 ${l.dur}`);
+  if (l.depth) r1.push(`수심 ${l.depth}m`);
+  if (l.temp) r1.push(`수온·시야 ${l.temp}`);
+  if (r1.length) out.push("   " + r1.join(" / "));
+  const r2 = [];
+  if (l.center) r2.push(`센터 ${l.center}`);
+  if (l.buddy) r2.push(`버디 ${l.buddy}`);
+  if (l.suit) r2.push(`수트 ${l.suit}`);
+  if (l.gear) r2.push(`장비 ${l.gear}`);
+  if (l.current) r2.push(`조류·파도 ${l.current}`);
+  if (r2.length) out.push("   " + r2.join(" / "));
+  if (l.star) out.push("   만족도 " + l.star);
+  if (l.memo) out.push("   메모 · " + l.memo);
+  if (l.link) out.push("   블로그 글 " + l.link);
+  return out.join("\n");
+}
+
+function buildBlogText(mode) {
+  const logs = getAllLogs();
+  const all = [...logs].sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+  const totalDives = (BLANK_MODE ? 0 : 30) + logs.filter(l => l._key).length;
+  const maxD = Math.max(0, ...logs.map(l => parseMaxDepth(l.depth)));
+  const totalMin = logs.reduce((s, l) => s + parseMinutes(l.dur), 0);
+
+  if (mode === "recent") {
+    const keys = getChangedList().map(c => c.key);
+    const items = keys.map(k => logs.find(l => (l._key || l._editKey) === k)).filter(Boolean);
+    if (!items.length) return "";
+    return [
+      "🫧 다이빙 로그북 · 최근 추가/수정한 기록",
+      `새로 적거나 고친 로그 ${items.length}건`,
+      "",
+      ...items.map((l, i) => formatLogForBlog(l, i))
+    ].join("\n\n");
+  }
+
+  const counts = [
+    ["보홀", logs.filter(l => (l.region || "").includes("보홀")).length],
+    ["세부", logs.filter(l => (l.region || "").includes("세부")).length + (BLANK_MODE ? 0 : 3)],
+    ["강원 고성", logs.filter(l => (l.region || "").includes("고성")).length]
+  ];
+  return [
+    "🫧 나의 다이빙 로그북 정리",
+    `총 다이브 ${totalDives}회 · 최대 수심 ${maxD.toFixed(1)}m · 수중시간 ${Math.floor(totalMin / 60)}시간 ${totalMin % 60}분`,
+    "지역별 · " + counts.map(([k, v]) => `${k} ${v}회`).join(" / "),
+    `기록 ${all.length}건`,
+    "",
+    ...all.map((l, i) => formatLogForBlog(l, i + 1))
+  ].join("\n\n");
+}
+
+async function copyToClipboard(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {}
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return ok;
+  } catch { return false; }
+}
+
+async function runBlogCopy(mode) {
+  const preview = document.getElementById("blogPreview");
+  const status = document.getElementById("copyStatus");
+  const text = buildBlogText(mode);
+  if (!text) {
+    preview.value = "";
+    status.textContent = mode === "recent"
+      ? "아직 새로 추가하거나 고친 로그가 없어요. 로그를 저장하면 여기서 복사할 수 있어요."
+      : "복사할 로그가 없어요. 먼저 로그를 추가해 주세요.";
+    return;
+  }
+  preview.value = text;
+  const ok = await copyToClipboard(text);
+  status.textContent = ok
+    ? `복사됐어요! (${text.length.toLocaleString()}자) 네이버 블로그에 붙여넣기 하세요 💌`
+    : "자동 복사가 막혔어요. 아래 미리보기 글을 길게 눌러 직접 복사해 주세요.";
+  if (ok) setTimeout(() => { const s = document.getElementById("copyStatus"); if (s) s.textContent = ""; }, 6000);
+}
+
+function renderAll() {
+  const logs = getAllLogs();
+  const totalDives = (BLANK_MODE ? 0 : 30) + logs.filter(l => l._key).length;
+  const maxD = Math.max(0, ...logs.map(l => parseMaxDepth(l.depth)));
+  const totalMin = logs.reduce((s, l) => s + parseMinutes(l.dur), 0);
+  document.getElementById("heroTitle").textContent = BLANK_MODE ? "🫧 나의 다이빙 로그북" : "🫧 서인의 다이빙 로그북";
+
+  document.getElementById("stats").innerHTML = `
+    <div class="stat-box"><div class="stat-l">총 다이브 🫧</div><div class="stat-v">${totalDives}회</div></div>
+    <div class="stat-box"><div class="stat-l">최대 수심 🐠</div><div class="stat-v">${maxD.toFixed(1)}m</div></div>
+    <div class="stat-box"><div class="stat-l">수중시간 ⏱️</div><div class="stat-v">${Math.floor(totalMin/60)}h ${totalMin%60}m</div></div>
+  `;
+
+  const cats = ["전체 🌊", "세부 🌴", "보홀 🐢", "강원 고성 🐚", "(미기록)"];
+  document.getElementById("filters").innerHTML = cats.map(c => {
+    const raw = c.split(" ")[0];
+    return `<button class="chip ${REGION===raw?"active":""}" data-cat="${esc(raw)}">${esc(c)}</button>`;
+  }).join("");
+
+  const q = QUERY.trim().toLowerCase();
+  const filtered = logs.filter(l => {
+    const matchR = REGION === "전체" || (l.region||"").includes(REGION);
+    const hay = [l.id, l.region, l.point, l.center, l.buddy, l.memo, l.date].join(" ").toLowerCase();
+    return matchR && (!q || hay.includes(q));
+  });
+
+  const emptyState = `
+    <div class="panel-card" style="text-align:center;padding:26px 16px">
+      <div style="font-size:34px">🫧</div>
+      <div style="font-size:14px;font-weight:700;margin-top:6px">${BLANK_MODE ? "아직 기록이 없어요" : "조건에 맞는 기록이 없어요"}</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px">${BLANK_MODE ? "위 <b>+ 새 기록 🐚</b> 버튼으로 첫 다이브를 남겨 보세요!" : "검색어나 필터를 바꿔 보세요."}</div>
+    </div>`;
+
+  document.getElementById("logList").innerHTML = filtered.map((l, idx) => {
+    const title = [l.region, l.point].filter(Boolean).join(" · ") || "포인트 미기록";
+    const key = l._key || l._editKey;
+    const photos = getPhotos(key);
+    const pills = [
+      l.depth ? `🐠 ${l.depth}m` : "",
+      l.dur ? `⏱️ ${l.dur}` : "",
+      l.temp ? `🌡️ ${l.temp}` : "",
+      l.suit ? `🩱 ${l.suit}` : "",
+      l.star ? l.star : ""
+    ].filter(Boolean).map(p => `<span class="pill">${esc(p)}</span>`).join("");
+    return `
+      <article class="dive-card" data-idx="${idx}">
+        <div class="dive-head">
+          <div><span class="dive-num">DIVE #${esc(l.id)}</span><span class="dive-place">${esc(title)}</span></div>
+          <div class="dive-date">${esc(l.date)}</div>
+        </div>
+        ${pills ? `<div class="dive-metrics">${pills}</div>` : ""}
+        ${photos.length ? `<div class="photo-strip">${photos.map(src => `<img src="${src}" />`).join("")}</div>` : ""}
+        <div class="dive-detail">
+          <div class="detail-grid">
+            <div class="d-item"><b>다이브센터</b>${esc(l.center || "-")}</div>
+            <div class="d-item"><b>버디 / 강사</b>${esc(l.buddy || "-")}</div>
+            <div class="d-item"><b>입수 - 출수</b>${esc(l.time || "-")}</div>
+            <div class="d-item"><b>수트 · 장비</b>${esc([l.suit, l.gear].filter(Boolean).join(" / ") || "-")}</div>
+            <div class="d-item"><b>조류 / 파도</b>${esc(l.current || "-")}</div>
+            <div class="d-item"><b>만족도</b>${esc(l.star || "-")}</div>
+          </div>
+          ${l.memo ? `<div style="margin-top:8px"><b>메모</b> · ${esc(l.memo)}</div>` : ""}
+          <div class="detail-actions">
+            <button class="mini-btn edit-btn" data-key="${esc(key)}">사진·내용 수정 ✏️</button>
+            ${l.link ? `<a class="mini-btn" href="${esc(l.link)}">블로그 글 보기 🔗</a>` : ""}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("") || emptyState;
+
+  const counts = [
+    ["보홀", logs.filter(l => (l.region||"").includes("보홀")).length],
+    ["세부", logs.filter(l => (l.region||"").includes("세부")).length + (BLANK_MODE ? 0 : 3)],
+    ["강원 고성", logs.filter(l => (l.region||"").includes("고성")).length],
+    ["미기록", logs.filter(l => (l.region||"").includes("미기록")).length]
+  ];
+  const maxC = Math.max(1, ...counts.map(c => c[1]));
+  document.getElementById("regionChart").innerHTML = counts.map(([k, v]) => `
+    <div class="bar-row">
+      <div class="bar-lbl">${esc(k)}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.round(v/maxC*100)}%"></div></div>
+      <div class="bar-val">${v}회</div>
+    </div>
+  `).join("");
+
+  const maxDur = Math.max(0, ...logs.map(l => parseMinutes(l.dur)));
+  if (BLANK_MODE) {
+    const deepest = logs.reduce((b, l) => { const d = parseMaxDepth(l.depth); return d > b.v ? { v: d, id: l.id } : b; }, { v: 0, id: "" });
+    const longest = logs.reduce((b, l) => { const m = parseMinutes(l.dur); return m > b.v ? { v: m, t: [l.region, l.point].filter(Boolean).join(" · ") } : b; }, { v: 0, t: "" });
+    const temps = logs.flatMap(l => (String(l.temp || "").match(/\d+(\.\d+)?/g) || []).map(Number));
+    const maxTemp = temps.length ? Math.max(...temps) : 0;
+    const regionCount = {};
+    logs.forEach(l => { const r = (l.region || "").trim(); if (r) regionCount[r] = (regionCount[r] || 0) + 1; });
+    const topRegion = Object.entries(regionCount).sort((a, b) => b[1] - a[1])[0];
+    document.getElementById("bestRecords").innerHTML = `
+      <div class="d-item"><b>최대 수심</b>${deepest.v ? `${deepest.v.toFixed(1)} m${deepest.id ? ` (DIVE #${esc(deepest.id)})` : ""}` : "-"}</div>
+      <div class="d-item"><b>최장 수중시간</b>${longest.v ? `${longest.v}분${longest.t ? ` (${esc(longest.t)})` : ""}` : "-"}</div>
+      <div class="d-item"><b>최고 수온</b>${maxTemp ? `${maxTemp.toFixed(1)}℃` : "-"}</div>
+      <div class="d-item"><b>최다 방문</b>${topRegion ? `${esc(topRegion[0])} ${topRegion[1]}회` : "-"}</div>
+    `;
+  } else {
+    document.getElementById("bestRecords").innerHTML = `
+      <div class="d-item"><b>최대 수심</b>${maxD.toFixed(1)} m (DIVE #28)</div>
+      <div class="d-item"><b>최장 수중시간</b>${maxDur}분 (세부 올랑고)</div>
+      <div class="d-item"><b>최고 수온</b>28.0℃ (세부 막탄)</div>
+      <div class="d-item"><b>최다 방문</b>보홀 팡라오</div>
+    `;
+  }
+
+  let customBios = [];
+  try { customBios = JSON.parse(localStorage.getItem("dive_bio_custom") || "[]"); } catch {}
+  const allBios = [...CREATURES, ...customBios];
+  document.getElementById("bioGrid").innerHTML = allBios.map(c => {
+    const found = localStorage.getItem("dive_bio_" + c.id) === "1";
+    return `
+      <div class="bio-card ${found?"found":""}" data-bio="${esc(c.id)}">
+        <span class="bio-emoji">${esc(c.emoji || "🐠")}</span>
+        <div class="bio-name">${esc(c.name)} ${found?"✓":""}</div>
+        <div class="bio-sub">${found?"만남 완료!":esc(c.desc)}</div>
+      </div>
+    `;
+  }).join("");
+
+  const curTheme = localStorage.getItem("dive_theme") || "pink";
+  document.getElementById("themeGrid").innerHTML = THEMES.map(t => `
+    <div class="theme-dot ${curTheme===t.id?"active":""}" data-t="${t.id}">
+      <div class="swatch" style="background:${t.color}"></div>${t.name}
+    </div>
+  `).join("");
+
+  const gearItems = getGearList();
+  document.getElementById("gearList").innerHTML = gearItems.map((g, i) => {
+    const done = localStorage.getItem("dive_chk_" + g.id) === "1";
+    return `
+      <div class="chk-item ${done?"done":""}" data-gid="${esc(g.id)}">
+        <div class="chk-box">${done?"✓":""}</div>
+        <span style="flex:1">${esc(g.text)}</span>
+        <button class="mini-btn gear-edit" data-gidx="${i}" type="button" style="padding:3px 8px;font-size:11px">수정</button>
+        <button class="mini-btn gear-del" data-gidx="${i}" type="button" style="padding:3px 8px;font-size:11px">×</button>
+      </div>
+    `;
+  }).join("");
+  document.getElementById("gSuit").value = localStorage.getItem("dive_prof_suit") || "";
+  document.getElementById("gWeight").value = localStorage.getItem("dive_prof_weight") || "";
+  document.getElementById("gCert").value = localStorage.getItem("dive_prof_cert") || "";
+  document.getElementById("gMask").value = localStorage.getItem("dive_prof_mask") || "";
+}
+
+function setTab(t) {
+  TAB = t;
+  sessionStorage.setItem("dive_tab", t);
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
+  document.querySelectorAll(".section").forEach(s => s.classList.toggle("active", s.id === "sec-" + t));
+}
+
+document.querySelector(".tab-inner").addEventListener("click", e => {
+  const b = e.target.closest(".tab-btn");
+  if (b) setTab(b.dataset.tab);
+});
+
+document.getElementById("searchInput").addEventListener("input", e => { QUERY = e.target.value; renderAll(); });
+
+document.getElementById("filters").addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  REGION = btn.dataset.cat;
+  sessionStorage.setItem("dive_region", REGION);
+  renderAll();
+});
+
+document.getElementById("logList").addEventListener("click", e => {
+  const editBtn = e.target.closest(".edit-btn");
+  if (editBtn) {
+    e.stopPropagation();
+    const key = editBtn.dataset.key;
+    const item = getAllLogs().find(l => (l._key || l._editKey) === key);
+    if (item) openModal(item, key);
+    return;
+  }
+  if (e.target.closest("a")) return;
+  const card = e.target.closest(".dive-card");
+  if (card) card.classList.toggle("open");
+});
+
+document.getElementById("spotFilters").addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  ACTIVE_SPOT = btn.dataset.spot;
+  const s = SPOTS.find(x => x.id === ACTIVE_SPOT) || SPOTS[0];
+  document.getElementById("spotMapFrame").src = `https://maps.google.com/maps?q=${s.lat.toFixed(6)},${s.lng.toFixed(6)}&z=${s.zoom}&hl=ko&output=embed`;
+  renderSpotUI();
+});
+
+function renderSpotUI() {
+  const s = SPOTS.find(x => x.id === ACTIVE_SPOT) || SPOTS[0];
+  document.getElementById("spotFilters").innerHTML = SPOTS.map(x =>
+    `<button class="chip ${ACTIVE_SPOT===x.id?"active":""}" data-spot="${x.id}">${esc(x.name)}</button>`
+  ).join("");
+  document.getElementById("spotInfo").innerHTML = `
+    <div style="font-size:15px;font-weight:700">${esc(s.name)}</div>
+    <div style="font-size:12px;color:var(--accent-deep);font-weight:700;margin-top:2px">${esc(s.sub)}</div>
+    <div style="font-size:12px;color:var(--muted);margin:4px 0 9px">${esc(s.addr)}</div>
+    <a class="mini-btn" style="display:inline-block" href="${esc(s.url)}">Google 지도에서 열기 🔗</a>
+  `;
+}
+
+document.getElementById("themeGrid").addEventListener("click", e => {
+  const dot = e.target.closest(".theme-dot");
+  if (!dot) return;
+  const t = dot.dataset.t;
+  localStorage.setItem("dive_theme", t);
+  applyTheme(t);
+  renderAll();
+});
+
+document.getElementById("addBioBtn").addEventListener("click", () => {
+  const f = document.getElementById("bioForm");
+  f.style.display = f.style.display === "none" ? "block" : "none";
+});
+document.getElementById("cancelBioBtn").addEventListener("click", () => {
+  document.getElementById("bioForm").style.display = "none";
+});
+document.getElementById("saveBioBtn").addEventListener("click", () => {
+  const name = document.getElementById("bName").value.trim();
+  if (!name) return;
+  const emoji = document.getElementById("bEmoji").value.trim() || "🐠";
+  const desc = document.getElementById("bDesc").value.trim() || "내가 추가한 친구";
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem("dive_bio_custom") || "[]"); } catch {}
+  const id = "cb_" + Date.now();
+  list.unshift({ id, emoji, name, desc });
+  localStorage.setItem("dive_bio_custom", JSON.stringify(list));
+  localStorage.setItem("dive_bio_" + id, "1");
+  document.getElementById("bName").value = "";
+  document.getElementById("bDesc").value = "";
+  document.getElementById("bioForm").style.display = "none";
+  renderAll();
+});
+
+document.getElementById("bioGrid").addEventListener("click", e => {
+  const card = e.target.closest(".bio-card");
+  if (!card) return;
+  const k = "dive_bio_" + card.dataset.bio;
+  localStorage.setItem(k, localStorage.getItem(k) === "1" ? "0" : "1");
+  renderAll();
+});
+
+document.getElementById("addGearBtn").addEventListener("click", () => {
+  const inp = document.getElementById("newGearInput");
+  const txt = inp.value.trim();
+  if (!txt) return;
+  const list = getGearList();
+  list.push({ id: "g_" + Date.now(), text: txt });
+  saveGearList(list);
+  inp.value = "";
+  renderAll();
+});
+
+document.getElementById("resetGearBtn").addEventListener("click", () => {
+  getGearList().forEach(g => localStorage.removeItem("dive_chk_" + g.id));
+  renderAll();
+});
+
+document.getElementById("gearList").addEventListener("click", e => {
+  const delBtn = e.target.closest(".gear-del");
+  if (delBtn) {
+    e.stopPropagation();
+    const list = getGearList();
+    const removed = list.splice(Number(delBtn.dataset.gidx), 1)[0];
+    if (removed) localStorage.removeItem("dive_chk_" + removed.id);
+    saveGearList(list);
+    renderAll();
+    return;
+  }
+  const editBtn = e.target.closest(".gear-edit");
+  if (editBtn) {
+    e.stopPropagation();
+    const idx = Number(editBtn.dataset.gidx);
+    const row = editBtn.closest(".chk-item");
+    const list = getGearList();
+    if (!row || !list[idx]) return;
+    const span = row.querySelector("span");
+    const input = document.createElement("input");
+    input.value = list[idx].text;
+    input.style.cssText = "flex:1;padding:5px 9px;font-size:13px";
+    span.replaceWith(input);
+    editBtn.textContent = "저장";
+    editBtn.className = "mini-btn gear-save";
+    editBtn.onclick = ev => {
+      ev.stopPropagation();
+      const v = input.value.trim();
+      if (v) { list[idx].text = v; saveGearList(list); }
+      renderAll();
+    };
+    input.focus();
+    return;
+  }
+  if (e.target.closest("input") || e.target.closest(".gear-save")) return;
+  const item = e.target.closest(".chk-item");
+  if (!item) return;
+  const k = "dive_chk_" + item.dataset.gid;
+  localStorage.setItem(k, localStorage.getItem(k) === "1" ? "0" : "1");
+  renderAll();
+});
+
+document.getElementById("saveProfileBtn").addEventListener("click", () => {
+  localStorage.setItem("dive_prof_suit", document.getElementById("gSuit").value.trim());
+  localStorage.setItem("dive_prof_weight", document.getElementById("gWeight").value.trim());
+  localStorage.setItem("dive_prof_cert", document.getElementById("gCert").value.trim());
+  localStorage.setItem("dive_prof_mask", document.getElementById("gMask").value.trim());
+  const btn = document.getElementById("saveProfileBtn");
+  btn.textContent = "저장됐어요! ✓";
+  setTimeout(() => btn.textContent = "내 세팅 저장", 1500);
+});
+
+function renderEditPhotos() {
+  document.getElementById("editPhotos").innerHTML = CURRENT_PHOTOS.map((src, idx) => `
+    <div class="edit-ph-wrap">
+      <img src="${src}" />
+      <button class="del-ph" data-pidx="${idx}" type="button">×</button>
+    </div>
+  `).join("");
+}
+
+document.getElementById("editPhotos").addEventListener("click", e => {
+  const btn = e.target.closest(".del-ph");
+  if (!btn) return;
+  CURRENT_PHOTOS.splice(Number(btn.dataset.pidx), 1);
+  renderEditPhotos();
+});
+
+function compressImage(file) {
+  return new Promise(resolve => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 720;
+        const scale = img.width > maxW ? maxW / img.width : 1;
+        const c = document.createElement("canvas");
+        c.width = Math.round(img.width * scale);
+        c.height = Math.round(img.height * scale);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        resolve(c.toDataURL("image/jpeg", 0.72));
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+document.getElementById("fPhoto").addEventListener("change", async e => {
+  for (const f of e.target.files) {
+    CURRENT_PHOTOS.push(await compressImage(f));
+  }
+  e.target.value = "";
+  renderEditPhotos();
+});
+
+function openModal(item, key) {
+  EDIT_KEY = key || ("dive_new_" + Date.now());
+  CURRENT_PHOTOS = getPhotos(EDIT_KEY).slice();
+  document.getElementById("modalTitle").textContent = item ? `DIVE #${item.id} 수정` : "새 다이브 기록 🫧";
+  document.getElementById("fNum").value = item ? item.id : String((BLANK_MODE ? 0 : 30) + getAllLogs().filter(l=>l._key).length + 1);
+  document.getElementById("fDate").value = item ? (item.date || "").slice(0,10) : new Date().toISOString().slice(0,10);
+  document.getElementById("fRegion").value = item ? item.region : "";
+  document.getElementById("fPoint").value = item ? item.point : "";
+  document.getElementById("fCenter").value = item ? item.center : "";
+  document.getElementById("fBuddy").value = item ? item.buddy : "";
+  document.getElementById("fTime").value = item ? item.time : "";
+  document.getElementById("fDur").value = item ? item.dur : "";
+  document.getElementById("fDepth").value = item ? item.depth : "";
+  document.getElementById("fTemp").value = item ? item.temp : "";
+  document.getElementById("fSuit").value = item ? item.suit : "";
+  document.getElementById("fGear").value = item ? item.gear : "";
+  document.getElementById("fCurrent").value = item ? (item.current || "") : "";
+  document.getElementById("fStar").value = item && item.star ? item.star : "★★★★★";
+  document.getElementById("fMemo").value = item ? item.memo : "";
+  renderEditPhotos();
+  document.getElementById("modalBg").classList.add("show");
+}
+
+document.getElementById("addBtn").addEventListener("click", () => openModal(null, null));
+document.getElementById("cancelBtn").addEventListener("click", () => document.getElementById("modalBg").classList.remove("show"));
+document.getElementById("saveBtn").addEventListener("click", () => {
+  const rec = {
+    id: document.getElementById("fNum").value.trim() || "31",
+    date: document.getElementById("fDate").value.trim(),
+    region: document.getElementById("fRegion").value.trim(),
+    point: document.getElementById("fPoint").value.trim(),
+    center: document.getElementById("fCenter").value.trim(),
+    buddy: document.getElementById("fBuddy").value.trim(),
+    time: document.getElementById("fTime").value.trim(),
+    dur: document.getElementById("fDur").value.trim(),
+    depth: document.getElementById("fDepth").value.trim(),
+    temp: document.getElementById("fTemp").value.trim(),
+    suit: document.getElementById("fSuit").value.trim(),
+    gear: document.getElementById("fGear").value.trim(),
+    current: document.getElementById("fCurrent").value.trim(),
+    star: document.getElementById("fStar").value,
+    memo: document.getElementById("fMemo").value.trim(),
+  };
+  localStorage.setItem(EDIT_KEY, JSON.stringify(rec));
+  try {
+    if (CURRENT_PHOTOS.length) localStorage.setItem("dive_ph_" + EDIT_KEY, JSON.stringify(CURRENT_PHOTOS));
+    else localStorage.removeItem("dive_ph_" + EDIT_KEY);
+  } catch {
+    alert("사진 용량이 너무 커서 저장하지 못했어요. 사진 수를 줄여서 다시 저장해 주세요 🥲");
+  }
+  markChanged(EDIT_KEY);
+  document.getElementById("modalBg").classList.remove("show");
+  renderAll();
+});
+
+document.getElementById("copyAllBtn").addEventListener("click", () => runBlogCopy("all"));
+document.getElementById("copyRecentBtn").addEventListener("click", () => runBlogCopy("recent"));
+
+/* ── 공유 · 모드 UI ─────────────────────────────────────── */
+function renderModeUI() {
+  const status = document.getElementById("modeStatus");
+  const toggle = document.getElementById("toggleModeBtn");
+  if (!status || !toggle) return;
+  const customCount = getAllLogs().filter(l => l._key).length;
+  if (BLANK_MODE) {
+    status.innerHTML = `<b>지금 모드 · 빈 로그북</b><br>내 기록(DIVE #1~#30)은 숨겨져 있고, 이 기기에 저장한 기록 ${customCount}건만 보여요.`;
+    toggle.textContent = "내 기록(30회) 다시 불러오기";
+  } else {
+    status.innerHTML = `<b>지금 모드 · 내 로그북</b><br>DIVE #1~#30 + 추가로 남긴 기록 ${customCount}건이 보여요.`;
+    toggle.textContent = "빈 로그북으로 전환 (친구용 미리보기)";
+  }
+}
+
+function shareBlankUrl() {
+  return location.origin + location.pathname + "?new=1";
+}
+
+document.getElementById("copyShareBtn").addEventListener("click", async () => {
+  const url = shareBlankUrl();
+  const st = document.getElementById("shareStatus");
+  const ok = await copyToClipboard(url);
+  st.textContent = ok
+    ? `친구에게 보낼 빈 로그북 링크를 복사했어요! ${url}`
+    : `자동 복사가 막혔어요. 이 주소를 보내 주세요 → ${url}`;
+  if (ok) setTimeout(() => { const s = document.getElementById("shareStatus"); if (s) s.textContent = ""; }, 8000);
+});
+
+document.getElementById("toggleModeBtn").addEventListener("click", () => {
+  if (BLANK_MODE) {
+    try { localStorage.removeItem("dive_mode_blank"); } catch {}
+    if (urlBlankRequested()) location.replace(location.origin + location.pathname);
+    else location.reload();
+    return;
+  }
+  if (!confirm("빈 로그북으로 바꿀까요?\n서인 님의 DIVE #1~#30 기록은 지워지지 않고 잠시 숨겨지며, 설정에서 언제든 다시 불러올 수 있어요.")) return;
+  try { localStorage.setItem("dive_mode_blank", "1"); } catch {}
+  location.reload();
+});
+
+setTab(TAB);
+renderSpotUI();
+renderAll();
+renderModeUI();
+</script>
+</body>
+</html>
